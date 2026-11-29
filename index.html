@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anti-Skinwalker Academy · Est. 1579 B.C.</title>
+  <meta name="description" content="The Anti-Skinwalker Academy: academic excellence, proper etiquette, elite awareness, and the uncompromising eradication of skinwalkers. Est. 1579 B.C.">
+  <meta name="theme-color" content="#0d1310">
+  <meta property="og:title" content="Anti-Skinwalker Academy">
+  <meta property="og:description" content="Excellence. Etiquette. Eradication. Est. 1579 B.C.">
+  <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="notice" role="status">
+    <span class="notice-label">Campus Notice</span>
+    <span id="notice-text">No whistling on campus after 6:40 p.m. Violators will be placed on the Skinwalker List.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Anti-Skinwalker Academy, home">
+        <img src="assets/crest.svg" alt="" width="40" height="47">
+        <span>
+          <strong>Anti-Skinwalker Academy</strong>
+          <small>Est. 1579 B.C.</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>Menu
+      </button>
+      <nav id="nav" aria-label="Main">
+        <a href="#mission">Mission</a>
+        <a href="#academics">Academics</a>
+        <a href="#life">Student Life</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#conduct">Conduct</a>
+        <a href="#graduation">Graduation</a>
+        <a href="#events">Events</a>
+        <a class="nav-cta" href="#admissions">Apply</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="treeline" aria-hidden="true"></div>
+      <div class="fog" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Non omnis qui ambulat homo est</p>
+          <h1>Excellence.<br>Etiquette.<br><em>Eradication.</em></h1>
+          <p class="lede">For <span data-years>3,604</span> years, the Anti-Skinwalker Academy has prepared young minds for top colleges, good jobs, and the full removal of abnormal and unverified bipeds.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#admissions">Begin Enrollment Screening</a>
+            <a class="btn btn-ghost" href="#schedule">View Bell Schedule</a>
+          </div>
+        </div>
+
+        <aside class="status-card" aria-labelledby="status-heading">
+          <p class="status-label" id="status-heading"><span class="pulse" aria-hidden="true"></span>Campus Status</p>
+          <p class="status-now" id="status-now" aria-live="polite">Checking the bell schedule…</p>
+          <p class="status-sub" id="status-sub"></p>
+          <dl class="status-meta">
+            <div><dt>Your time</dt><dd id="status-clock">—</dd></div>
+            <div><dt>Up next</dt><dd id="status-next">—</dd></div>
+            <div><dt>Whistling</dt><dd id="status-whistle">—</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section class="section mission" id="mission">
+      <div class="container">
+        <blockquote class="mission-quote">
+          <p>Founded in 1579 B.C., the Anti-Skinwalker Academy is fully dedicated to academic excellence, proper etiquette, elite awareness, and the uncompromising eradication of any abnormal and unverified bipeds known as skinwalkers.</p>
+          <cite>The Mission of the Academy</cite>
+        </blockquote>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="kicker">About the Academy</p>
+            <h2>Education. Athleticism. Full removal.</h2>
+            <p>The Anti-Skinwalker Academy values education, athleticism, and the full removal of skinwalkers. Our school produces the best students, who go on to top colleges and later to good jobs that make them functional members of society.</p>
+            <p>Students who do not do well are marked as skinwalkers and are kicked out or eliminated.</p>
+            <p class="decree">Behavior or actions in favor of the skinwalkers is directly prohibited and will lead to severe consequences and punishment.</p>
+          </div>
+
+          <div>
+            <dl class="stats">
+              <div><dt data-years>3,604</dt><dd>Years of vigilance</dd></div>
+              <div><dt>8</dt><dd>Periods nightly</dd></div>
+              <div><dt>0<sup>*</sup></dt><dd>Skinwalkers enrolled</dd></div>
+              <div><dt><span class="classified">Classified</span></dt><dd>Graduation survival rate</dd></div>
+            </dl>
+            <p class="footnote">*That we know of.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMICS -->
+    <section class="section academics" id="academics">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Academics</p>
+          <h2>A curriculum of perfect balance</h2>
+          <p>Our curriculum balances prep school rigor with chaotic and hazardous survival courses, so every student is ready for the tasks ahead.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter courses">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All courses</button>
+          <button class="filter" type="button" data-filter="required" aria-pressed="false">Required</button>
+          <button class="filter" type="button" data-filter="elective" aria-pressed="false">Electives</button>
+          <p class="load-note">Minimum course load: 5 courses per semester</p>
+        </div>
+
+        <div class="course-grid">
+          <article class="course course-featured" data-type="required">
+            <span class="tag tag-req">Required · All 4 years</span>
+            <h3>Navajo 1, 2, 3 &amp; AP</h3>
+            <p>Every student attends this language sequence every year. Completing all four levels and scoring Proficient on the exam is the first requirement for graduation.</p>
+          </article>
+          <article class="course" data-type="required">
+            <span class="tag tag-req">Required</span>
+            <h3>Core Classes</h3>
+            <p>Math, English, Science, and Social Studies. The college-preparatory foundation our graduates carry to top universities.</p>
+          </article>
+          <article class="course" data-type="elective">
+            <span class="tag tag-ap">AP available</span>
+            <h3>Woods Avoidance &amp; Readiness</h3>
+            <p>Learn to survive in the woods, track movement through the trees, and defend yourself from skinwalkers. AP students do it in the dark.</p>
+          </article>
+          <article class="course" data-type="required">
+            <span class="tag tag-req">Required · 1 year</span>
+            <h3>Film Study &amp; Mimicry</h3>
+            <p>Frame-by-frame study of voices, faces, and gaits. Students learn to tell the real thing from a very good copy.</p>
+          </article>
+          <article class="course" data-type="required">
+            <span class="tag tag-req">Required · 1 year</span>
+            <h3>Self Defense</h3>
+            <p>Practical defense taught by instructors who have, to date, survived every unit they teach.</p>
+          </article>
+          <article class="course" data-type="elective">
+            <span class="tag tag-opt">Optional</span>
+            <h3>P.E.</h3>
+            <p>Optional, but strongly encouraged for anyone hoping to meet Racing time requirements.</p>
+          </article>
+          <article class="course" data-type="elective">
+            <span class="tag tag-opt">Optional</span>
+            <h3>Rituals &amp; Practices 101</h3>
+            <p>An introduction to candles, salt, and perimeter maintenance. Useful for students who are frequently off task.</p>
+          </article>
+          <article class="course" data-type="elective">
+            <span class="tag tag-opt">Optional</span>
+            <h3>Lunch</h3>
+            <p>Served nightly. Attendance optional. Contents unverified.</p>
+          </article>
+          <article class="course" data-type="elective">
+            <span class="tag tag-opt">Optional</span>
+            <h3>Study Hall</h3>
+            <p>Quiet, supervised independent study. Please keep your back to the wall.</p>
+          </article>
+          <article class="course" data-type="elective">
+            <span class="tag tag-opt">Optional</span>
+            <h3>Natural &amp; Unnatural Body Language Study</h3>
+            <p>Joints that bend the wrong way. Smiles held too long. Blinking that stops. Learn what is normal, and what is only trying to be.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT LIFE -->
+    <section class="section life" id="life">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Student Life</p>
+          <h2>Activities &amp; traditions</h2>
+          <p>Life at the Academy extends well beyond the classroom, and occasionally beyond the perimeter.</p>
+        </div>
+
+        <div class="activity-list">
+          <article class="activity">
+            <span class="num">I.</span>
+            <h3>Pep Rallies</h3>
+            <p>School spirit, chants, and a reminder that the woods are always listening.</p>
+          </article>
+          <article class="activity">
+            <span class="num">II.</span>
+            <h3>Skinwalker Search Parties</h3>
+            <p>Nightly from 4:09 to 4:12 a.m. Three minutes. Bring a lantern.</p>
+          </article>
+          <article class="activity">
+            <span class="num">III.</span>
+            <h3>Racing</h3>
+            <p>Anyone who doesn’t meet time requirements is left outside all night in the skinwalker-infested woods.</p>
+          </article>
+          <article class="activity">
+            <span class="num">IV.</span>
+            <h3>Living Being Dissections &amp; Studies</h3>
+            <p>Hands-on biology. We study what is alive so we can recognize what is only pretending.</p>
+          </article>
+          <article class="activity">
+            <span class="num">V.</span>
+            <h3>Sacrifices</h3>
+            <p>A long-standing Academy tradition. Details are shared on a need-to-know basis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="section schedule" id="schedule">
+      <div class="container schedule-grid">
+        <div>
+          <div class="section-head">
+            <p class="kicker">Daily Schedule</p>
+            <h2>The academy keeps night hours</h2>
+            <p>Classes run from dusk until dismissal at sunrise. The highlighted row follows your own clock.</p>
+          </div>
+          <ul class="rules-list">
+            <li><strong>Arrival</strong><span>Doors open at 6:45 p.m. Tardiness without excuse places you on the Skinwalker List.</span></li>
+            <li><strong>Passing</strong><span>Three minutes between periods. Walk. Running in the hallways earns lunch detention.</span></li>
+            <li><strong>Quiet</strong><span>No whistling on campus after 6:40 p.m.</span></li>
+            <li><strong>Dismissal</strong><span>At sunrise. Leaving academy property earlier is at your own risk.</span></li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <caption class="sr-only">Nightly bell schedule</caption>
+            <thead>
+              <tr><th scope="col">Period</th><th scope="col" class="time">Time</th></tr>
+            </thead>
+            <tbody>
+              <tr data-start="18:45" data-end="19:00"><td>Doors Open</td><td class="time">6:45 – 7:00 p.m.</td></tr>
+              <tr data-start="19:00" data-end="19:45"><td>Breakfast</td><td class="time">7:00 – 7:45 p.m.</td></tr>
+              <tr data-start="19:45" data-end="20:45"><td>1st Period</td><td class="time">7:45 – 8:45 p.m.</td></tr>
+              <tr data-start="20:48" data-end="21:48"><td>2nd Period</td><td class="time">8:48 – 9:48 p.m.</td></tr>
+              <tr data-start="21:51" data-end="22:51"><td>3rd Period</td><td class="time">9:51 – 10:51 p.m.</td></tr>
+              <tr data-start="22:54" data-end="23:54"><td>4th Period</td><td class="time">10:54 – 11:54 p.m.</td></tr>
+              <tr data-start="23:57" data-end="00:57"><td>5th Period</td><td class="time">11:57 p.m. – 12:57 a.m.</td></tr>
+              <tr data-start="01:00" data-end="02:00"><td>6th Period</td><td class="time">1:00 – 2:00 a.m.</td></tr>
+              <tr data-start="02:03" data-end="03:03"><td>7th Period</td><td class="time">2:03 – 3:03 a.m.</td></tr>
+              <tr data-start="03:06" data-end="04:06"><td>8th Period</td><td class="time">3:06 – 4:06 a.m.</td></tr>
+              <tr data-start="04:09" data-end="04:12" class="optional"><td>Skinwalker Search Party <span class="opt-note">(optional)</span></td><td class="time">4:09 – 4:12 a.m.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CODE OF CONDUCT -->
+    <section class="section conduct" id="conduct">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Student Handbook · Article IV</p>
+          <h2>Code of Conduct</h2>
+          <p>Every student is expected to know these rules. Ignorance of the Code is not an excuse, and may be considered evidence.</p>
+        </div>
+
+        <div class="handbook">
+          <article class="rule">
+            <span class="sec">§ 4.01</span>
+            <h3>No skinwalkers allowed in or enrolled in the Academy.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-grave">Grave</span></span>Immediate public execution. A variety of common disciplinary consequences, such as hangings, identity exposing, wood chippers, boiling, death by salting, soul extraction, skinning, and potential expulsion.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.02</span>
+            <h3>No running in the hallways.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-minor">Minor</span></span>Lunch detention.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.03</span>
+            <h3>No whistling on campus after 6:40 p.m.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-serious">Serious</span></span>Placed on the Skinwalker List.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.04</span>
+            <h3>Closed-toed shoes must be worn at all times.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-serious">Serious</span></span>Locked in a room with socks on freshly shined tile and chased around a table by a captured skinwalker for 10 minutes.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.05</span>
+            <h3>Do not cause extreme physical discomfort to peers if it can be avoided.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-minor">Minor</span></span>Office referral or lecture.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.06</span>
+            <h3>Any form of mimicry or cheating is not supported.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-grave">Grave</span></span><span class="stamp-redacted">Redacted by the Office</span></p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.07</span>
+            <h3>Do not leave academy property until dismissal at sunrise.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-grave">Grave</span></span>Your own risk.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.08</span>
+            <h3>Do not be tardy without an excuse.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-serious">Serious</span></span>Placed on the Skinwalker List.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.09</span>
+            <h3>Absent without an excuse.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-grave">Grave</span></span>Immediate expulsion. Hunting parties will be sent to your location for a suspected skinwalker.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.10</span>
+            <h3>Use of inappropriate language.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-minor">Minor</span></span>Office referral or lecture.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.11</span>
+            <h3>Off task.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-minor">Minor</span></span>Setting up candles and salt around the Academy’s perimeter until told by an instructor to stop.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.12</span>
+            <h3>Possession of contraband.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-serious">Serious</span></span><span class="stamp-redacted">Redacted by the Office</span></p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.13</span>
+            <h3>Bullying.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-grave">Grave</span></span>Left outside overnight for extended periods of time, or used as bait during search parties or sacrifices.</p>
+          </article>
+          <article class="rule">
+            <span class="sec">§ 4.14</span>
+            <h3>Vandalism of school property.</h3>
+            <p class="penalty"><span class="penalty-label">Consequence <span class="sev sev-minor">Minor</span></span>Forced to clean the school.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADUATION -->
+    <section class="section graduation" id="graduation">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Graduation Requirements</p>
+          <h2>The final examination</h2>
+          <p>A diploma from the Academy is earned, not given. Every graduating student completes the following.</p>
+        </div>
+
+        <div class="grad-grid">
+          <ol class="timeline">
+            <li>
+              <span class="when">Years 1–4</span>
+              <h3>Complete the Navajo sequence</h3>
+              <p>Finish the entire Navajo Language course, Navajo 1 through AP, and score Proficient on the exam.</p>
+            </li>
+            <li>
+              <span class="when">Immediately after</span>
+              <h3>Transport to the Special Building</h3>
+              <p>Qualifying students are immediately transported to a special building for their final week.</p>
+            </li>
+            <li>
+              <span class="when">One week</span>
+              <h3>Vigorous training</h3>
+              <p>A week of training that tests every skill and every piece of folklore knowledge gained at the Academy.</p>
+            </li>
+            <li class="critical">
+              <span class="when">Second-to-last day</span>
+              <h3>The assimilation</h3>
+              <p>A real skinwalker is assimilated into the building. Testing begins.</p>
+            </li>
+            <li class="critical">
+              <span class="when">48 hours</span>
+              <h3>Locate. Distinguish. Eradicate.</h3>
+              <p>Students have 48 hours to find the skinwalker, tell it apart from their classmates, and eradicate it.</p>
+            </li>
+            <li>
+              <span class="when">Commencement</span>
+              <h3>Graduation</h3>
+              <p>Students who survive and incapacitate the skinwalker graduate.</p>
+            </li>
+          </ol>
+
+          <aside class="outcomes">
+            <img src="assets/crest.svg" alt="" width="64" height="75">
+            <h3>Where our graduates go</h3>
+            <p>Academy graduates attend top colleges and go on to good jobs that make them functional members of society.</p>
+            <ul>
+              <li>Top colleges</li>
+              <li>Good jobs</li>
+              <li>Functional membership in society</li>
+            </ul>
+            <p class="outcomes-note">Students who do not do well are marked as skinwalkers.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="section events" id="events">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Significant School Events</p>
+          <h2>On the calendar</h2>
+        </div>
+
+        <article class="event-feature">
+          <div class="mini-moon" aria-hidden="true"></div>
+          <div>
+            <p class="event-date">Monthly · Beneath the full moon · <span id="moon-date">Date pending</span></p>
+            <h3>Monthly Public Skinwalker Execution</h3>
+            <p>The Academy’s most significant event, held once a month in the main quad. Attendance is strongly encouraged. Closed-toed shoes required.</p>
+          </div>
+          <div class="countdown" aria-label="Time until the next execution" id="countdown">
+            <div><span data-unit="d">--</span><small>Days</small></div>
+            <div><span data-unit="h">--</span><small>Hours</small></div>
+            <div><span data-unit="m">--</span><small>Min</small></div>
+            <div><span data-unit="s">--</span><small>Sec</small></div>
+          </div>
+        </article>
+
+        <div class="event-list">
+          <article class="event">
+            <span class="when">Nightly · 4:09–4:12 a.m.</span>
+            <h4>Skinwalker Search Party</h4>
+            <p>Optional. Meet at the main doors. Lanterns provided while supplies last.</p>
+          </article>
+          <article class="event">
+            <span class="when">Announced over the intercom</span>
+            <h4>Pep Rally</h4>
+            <p>All students in the gym. Cheer loudly. Whistling is still prohibited.</p>
+          </article>
+          <article class="event">
+            <span class="when">Times posted in the gym</span>
+            <h4>Racing Trials</h4>
+            <p>Meet the time, or meet the woods.</p>
+          </article>
+          <article class="event">
+            <span class="when">Final week of senior year</span>
+            <h4>Graduation Week</h4>
+            <p>Seniors report to the Special Building. Families are notified afterward.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section class="section admissions" id="admissions">
+      <div class="container admit-grid">
+        <div>
+          <div class="section-head">
+            <p class="kicker">Admissions</p>
+            <h2>Enrollment screening</h2>
+            <p>Every applicant completes preliminary screening before enrollment. Answer honestly. We’ll know.</p>
+          </div>
+          <ul class="checklist">
+            <li>Arrive by 6:45 p.m. sharp</li>
+            <li>Closed-toed shoes at all times</li>
+            <li>At least 5 courses per semester</li>
+            <li>Four years of Navajo</li>
+            <li>Remain on campus until sunrise</li>
+          </ul>
+        </div>
+
+        <form class="screening" id="screening" novalidate>
+          <div class="form-head">
+            <span>Form ASA-1579</span>
+            <span>Preliminary Screening</span>
+          </div>
+
+          <div class="field">
+            <label for="applicant">Applicant name <span class="hint">(as it appears on your original skin)</span></label>
+            <input id="applicant" name="applicant" type="text" autocomplete="off" maxlength="60" placeholder="Your name">
+          </div>
+
+          <fieldset>
+            <legend>1. A familiar voice calls your name from the treeline at 2 a.m. You:</legend>
+            <label class="choice"><input type="radio" name="q1" value="0" required> Keep walking toward the nearest lit building.</label>
+            <label class="choice"><input type="radio" name="q1" value="2"> Answer politely. It would be rude not to.</label>
+            <label class="choice"><input type="radio" name="q1" value="5"> Answer back in the exact same voice.</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. When you smile, how long do you hold it?</legend>
+            <label class="choice"><input type="radio" name="q2" value="0" required> A normal amount of time.</label>
+            <label class="choice"><input type="radio" name="q2" value="2"> Until the other person looks away.</label>
+            <label class="choice"><input type="radio" name="q2" value="4"> I’m smiling right now.</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. How many joints are in your arm?</legend>
+            <label class="choice"><input type="radio" name="q3" value="0" required> The usual number.</label>
+            <label class="choice"><input type="radio" name="q3" value="4"> It depends on the night.</label>
+            <label class="choice"><input type="radio" name="q3" value="5"> Whose arm?</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. What are you wearing on your feet?</legend>
+            <label class="choice"><input type="radio" name="q4" value="0" required> Closed-toed shoes.</label>
+            <label class="choice"><input type="radio" name="q4" value="2"> Sandals.</label>
+            <label class="choice"><input type="radio" name="q4" value="5"> They aren’t my feet.</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>5. Do you whistle after 6:40 p.m.?</legend>
+            <label class="choice"><input type="radio" name="q5" value="0" required> Never.</label>
+            <label class="choice"><input type="radio" name="q5" value="2"> Only when I’m nervous.</label>
+            <label class="choice"><input type="radio" name="q5" value="5"> Only to call the others.</label>
+          </fieldset>
+
+          <p class="form-error" id="form-error" role="alert" hidden>Please answer every question. Unanswered questions are considered suspicious.</p>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Submit for screening</button>
+            <button class="btn btn-ink" type="reset" id="screening-reset">Start over</button>
+          </div>
+
+          <div class="result" id="result" hidden tabindex="-1">
+            <span class="stamp" id="result-stamp"></span>
+            <p class="result-title" id="result-title"></p>
+            <p class="result-body" id="result-body"></p>
+          </div>
+          <p class="form-fineprint">Nothing on this form is sent anywhere. Your answers stay in your browser. Probably.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/crest.svg" alt="" width="56" height="65">
+        <p class="footer-name">Anti-Skinwalker Academy</p>
+        <p class="motto">Non omnis qui ambulat homo est.<br><span>Not everyone who walks is human.</span></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Doors open 6:45 p.m.</li>
+          <li>Dismissal at sunrise</li>
+          <li>Search party 4:09 a.m. (optional)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>The Academy</h4>
+        <ul>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#conduct">Code of Conduct</a></li>
+          <li><a href="#graduation">Graduation</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 1579 B.C.–<span id="year">2026</span> Anti-Skinwalker Academy. Campus location withheld for student safety.</p>
+      <p>A fictional, satirical school. This website is a work of fiction.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found · Anti-Skinwalker Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=EB+Garamond:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background: radial-gradient(110% 80% at 50% 0%, #22333b 0%, #121c1d 40%, #070a09 80%);
+      color: #ece3cc;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+    main { max-width: 34rem; }
+    .code { margin: 0; font-family: "Special Elite", monospace; color: #d8473a; letter-spacing: 0.2em; }
+    h1 { margin: 0.4rem 0 1rem; font-family: "Cinzel", serif; font-weight: 900; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; }
+    p { color: #d6cdb6; }
+    a {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.95rem 1.5rem;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ece3cc;
+      border: 1px solid #c4a462;
+    }
+    a:hover { background: rgba(196, 164, 98, 0.15); }
+    .eyes { display: flex; justify-content: center; gap: 14px; margin: 0 auto 2rem; }
+    .eyes span {
+      width: 12px; height: 7px; border-radius: 50%;
+      background: #ff4b3a; box-shadow: 0 0 12px 3px rgba(255, 75, 58, 0.6);
+      animation: blink 5s infinite;
+    }
+    @keyframes blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.1); } }
+    @media (prefers-reduced-motion: reduce) { .eyes span { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyes" aria-hidden="true"><span></span><span></span></div>
+    <p class="code">Error 404 · Student not found</p>
+    <h1>This page wandered into the woods after dark.</h1>
+    <p>It did not meet the Racing time requirements. A search party has been notified. Please do not go looking for it yourself.</p>
+    <a href="/anti-skinwalker-academy/">Return to campus</a>
+  </main>
+</body>
+</html>
