@@ -3,7 +3,6 @@
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var SVG_NS = "http://www.w3.org/2000/svg";
 
   // Small seeded random generator so the forest looks the same on every visit.
   function seeded(seed) {
@@ -12,7 +11,6 @@
       return seed / 4294967296;
     };
   }
-  function between(rand, min, max) { return min + rand() * (max - min); }
 
   /* ---------- Years of vigilance ---------- */
   var now = new Date();
@@ -25,13 +23,13 @@
 
   /* ---------- Rotating campus notices ---------- */
   var notices = [
-    "No whistling on campus after 6:40 p.m. Violators will be placed on the Skinwalker List.",
+    "Congratulations to the Class of 2026: 100% of graduates accepted to college!",
+    "Fall Open House is this Saturday. Come meet our award-winning faculty!",
+    "Picture Day is Thursday. Please smile for a normal amount of time.",
+    "Our Navajo program was named Language Program of the Year. Again!",
+    "Reminder: no whistling on campus after 6:40 p.m.",
     "Closed-toed shoes must be worn at all times. The tile has been freshly shined.",
-    "If you hear your name called from the treeline, do not answer. It is not your mother.",
-    "Doors open at 6:45 p.m. Dismissal at sunrise. Leaving early is at your own risk.",
-    "Racing time requirements have been posted in the gym.",
-    "Lunch remains optional.",
-    "Off-task students: the perimeter salt supply has been restocked."
+    "If you hear your name called from the treeline, do not answer. It is not your mother."
   ];
   var noticeEl = document.getElementById("notice-text");
   var noticeIndex = 0;
@@ -69,15 +67,75 @@
     });
   }
 
-  /* ---------- Night sky ---------- */
-  var stars = document.querySelector(".stars");
+  /* ---------- Clouds (resting spots for reduced motion) ---------- */
+  document.querySelectorAll(".cloud").forEach(function (c, i) {
+    c.style.setProperty("--rest-x", (8 + i * 22) + "vw");
+  });
+
+  /* ---------- Butterflies ---------- */
+  var bfLayer = document.querySelector(".butterflies");
+  var palettes = [
+    ["#ff7eb6", "#ffd36e"], ["#5fb8ff", "#b8f2e6"], ["#ffa53d", "#ff6f61"],
+    ["#b38cff", "#ffe066"], ["#7ed957", "#5ec2b7"], ["#ff8fa3", "#ffd6a5"],
+    ["#4dd4c6", "#fff3a3"]
+  ];
+  function rnd(min, max) { return min + Math.random() * (max - min); }
+  function makeButterfly(left, top, free) {
+    var b = document.createElement("div");
+    var p = palettes[Math.floor(Math.random() * palettes.length)];
+    b.className = "butterfly" + (free ? " is-free" : "");
+    b.style.left = left;
+    b.style.top = top;
+    b.style.setProperty("--c1", p[0]);
+    b.style.setProperty("--c2", p[1]);
+    b.style.setProperty("--s", rnd(0.8, 1.25).toFixed(2));
+    ["1", "2", "3", "4"].forEach(function (n) {
+      b.style.setProperty("--dx" + n, Math.round(rnd(-120, 120)) + "px");
+      b.style.setProperty("--dy" + n, Math.round(rnd(-90, 90)) + "px");
+    });
+    b.style.setProperty("--dur", rnd(12, 22).toFixed(1) + "s");
+    b.style.setProperty("--delay", (-rnd(0, 20)).toFixed(1) + "s");
+    b.innerHTML = '<div class="bf-bob"><div class="bf"><span class="wing wing-l"></span><span class="wing wing-r"></span><span class="bf-body"></span></div></div>';
+    // Each wing flaps at a slightly different speed.
+    var flap = rnd(0.18, 0.3).toFixed(2) + "s";
+    b.querySelectorAll(".wing").forEach(function (w) { w.style.animationDuration = flap; });
+    bfLayer.appendChild(b);
+    if (free) b.addEventListener("animationend", function () { b.remove(); });
+    return b;
+  }
+  if (bfLayer) {
+    // On phones the text fills the sky, so butterflies keep to the sun and the rainbow.
+    var narrow = window.matchMedia("(max-width: 600px)").matches;
+    for (var bi = 0; bi < (narrow ? 5 : 9); bi++) {
+      var bfTop = narrow ? (bi % 2 ? rnd(2, 9) : rnd(80, 90)) : rnd(10, 62);
+      var bfEl = makeButterfly(rnd(narrow ? 62 : 54, 94).toFixed(1) + "%", bfTop.toFixed(1) + "%");
+      if (narrow) {
+        ["1", "2", "3", "4"].forEach(function (n) {
+          bfEl.style.setProperty("--dx" + n, Math.round(rnd(-50, 30)) + "px");
+          bfEl.style.setProperty("--dy" + n, Math.round(rnd(-20, 20)) + "px");
+        });
+      }
+    }
+    // Click anywhere in the sky to release another butterfly.
+    var heroEl = document.querySelector(".hero");
+    if (heroEl && !reduceMotion) {
+      heroEl.addEventListener("click", function (e) {
+        if (e.target.closest("a, button")) return;
+        var r = heroEl.getBoundingClientRect();
+        makeButterfly((e.clientX - r.left) + "px", (e.clientY - r.top) + "px", true);
+      });
+    }
+  }
+
+  /* ---------- Sunset stars ---------- */
+  var stars = document.querySelector(".sunset-stars");
   if (stars) {
     var sr = seeded(1579);
-    for (var i = 0; i < 110; i++) {
+    for (var i = 0; i < 90; i++) {
       var s = document.createElement("span");
       var size = sr() < 0.12 ? 2 : 1;
       s.style.left = (sr() * 100).toFixed(2) + "%";
-      s.style.top = (sr() * 62).toFixed(2) + "%";
+      s.style.top = (58 + sr() * 34).toFixed(2) + "%";
       s.style.width = s.style.height = size + "px";
       s.style.opacity = (0.3 + sr() * 0.7).toFixed(2);
       s.style.animationDelay = (sr() * 6).toFixed(2) + "s";
@@ -86,127 +144,30 @@
     }
   }
 
-  /* ---------- The treeline (and what lives in it) ---------- */
-  var treeline = document.querySelector(".treeline");
-  var eyeGroups = [];
-  if (treeline) {
-    var W = 1440, H = 300, BASE = 304;
-    var tr = seeded(42);
-
-    var svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
-    svg.setAttribute("focusable", "false");
-    svg.innerHTML =
-      '<defs><filter id="eye-glow" x="-100%" y="-200%" width="300%" height="500%">' +
-      '<feGaussianBlur stdDeviation="1.8" result="b"/>' +
-      '<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
-      "</filter></defs>";
-
-    function pinePoints(x, h, w) {
-      var tiers = 5, step = h / tiers, left = [], right = [];
-      for (var k = 0; k < tiers; k++) {
-        var y = BASE - k * step;
-        var half = w * (1 - (k / tiers) * 0.78);
-        var jag = between(tr, 0.3, 0.45);
-        left.push([x - half, y], [x - half * jag, y - step * 0.5]);
-        right.push([x + half, y], [x + half * jag, y - step * 0.5]);
+  /* ---------- Sunset progress + day/night header ---------- */
+  var sunsetEl = document.getElementById("sunset");
+  var headerEl = document.querySelector(".site-header");
+  var scrollQueued = false;
+  function onScroll() {
+    scrollQueued = false;
+    var vh = window.innerHeight;
+    if (sunsetEl) {
+      var r = sunsetEl.getBoundingClientRect();
+      var p = (vh - r.top) / (r.height + vh);
+      p = Math.min(1, Math.max(0, p));
+      sunsetEl.style.setProperty("--p", p.toFixed(3));
+      if (headerEl) {
+        // Night once the dark lower part of the sunset reaches the header.
+        var nightLine = r.top + r.height * 0.6;
+        headerEl.classList.toggle("is-night", nightLine <= headerEl.offsetHeight);
       }
-      var pts = left.concat([[x, BASE - h]], right.reverse());
-      return pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
-    }
-
-    function layer(fill, stepMin, stepMax, hMin, hMax, wMin, wMax) {
-      var g = document.createElementNS(SVG_NS, "g");
-      g.setAttribute("fill", fill);
-      var trees = [];
-      for (var x = -30; x < W + 40; x += between(tr, stepMin, stepMax)) {
-        var h = between(tr, hMin, hMax), w = between(tr, wMin, wMax);
-        var poly = document.createElementNS(SVG_NS, "polygon");
-        poly.setAttribute("points", pinePoints(x, h, w));
-        g.appendChild(poly);
-        trees.push({ x: x, h: h, w: w });
-      }
-      return { g: g, trees: trees };
-    }
-
-    var back = layer("#0e1712", 30, 54, 150, 255, 24, 40);
-    var front = layer("#040605", 70, 130, 95, 205, 32, 54);
-
-    // Ground
-    var ground = document.createElementNS(SVG_NS, "rect");
-    ground.setAttribute("x", "0");
-    ground.setAttribute("y", String(H - 14));
-    ground.setAttribute("width", String(W));
-    ground.setAttribute("height", "14");
-    ground.setAttribute("fill", "#040605");
-
-    // Eyes go in the gaps of the front row, so they read against the back trees.
-    function coveredByFront(x, y) {
-      return front.trees.some(function (t) {
-        var rise = BASE - y;
-        if (rise > t.h) return false;
-        var half = t.w * (1 - (rise / t.h)) + 12;
-        return Math.abs(x - t.x) < half;
-      });
-    }
-    var eyeLayer = document.createElementNS(SVG_NS, "g");
-    eyeLayer.setAttribute("filter", "url(#eye-glow)");
-    var placed = [], attempts = 0;
-    while (placed.length < 9 && attempts < 600) {
-      attempts++;
-      var ex = between(tr, 40, W - 40);
-      var ey = between(tr, 222, 266);
-      if (coveredByFront(ex, ey)) continue;
-      if (placed.some(function (p) { return Math.abs(p[0] - ex) < 70; })) continue;
-      placed.push([ex, ey]);
-      var pair = document.createElementNS(SVG_NS, "g");
-      pair.setAttribute("class", "eyes");
-      pair.setAttribute("fill", tr() < 0.3 ? "#f2de8c" : "#ff4b3a");
-      var gap = between(tr, 5, 7.5), rx = between(tr, 2.4, 3.3);
-      [-1, 1].forEach(function (side) {
-        var e = document.createElementNS(SVG_NS, "ellipse");
-        e.setAttribute("cx", (ex + side * gap).toFixed(1));
-        e.setAttribute("cy", ey.toFixed(1));
-        e.setAttribute("rx", rx.toFixed(1));
-        e.setAttribute("ry", (rx * 0.62).toFixed(1));
-        pair.appendChild(e);
-      });
-      pair.style.setProperty("--dur", between(tr, 11, 19).toFixed(1) + "s");
-      pair.style.setProperty("--delay", (-between(tr, 0, 18)).toFixed(1) + "s");
-      eyeLayer.appendChild(pair);
-      eyeGroups.push(pair);
-    }
-
-    svg.appendChild(back.g);
-    svg.appendChild(eyeLayer);
-    svg.appendChild(front.g);
-    svg.appendChild(ground);
-    treeline.appendChild(svg);
-
-    // They don't like being looked at.
-    var hero = document.querySelector(".hero");
-    var pointer = null, ticking = false;
-    function checkShy() {
-      ticking = false;
-      eyeGroups.forEach(function (g) {
-        var r = g.getBoundingClientRect();
-        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        var near = pointer && Math.hypot(pointer[0] - cx, pointer[1] - cy) < 110;
-        g.classList.toggle("is-shy", !!near);
-      });
-    }
-    if (hero) {
-      hero.addEventListener("pointermove", function (e) {
-        pointer = [e.clientX, e.clientY];
-        if (!ticking) { ticking = true; requestAnimationFrame(checkShy); }
-      });
-      hero.addEventListener("pointerleave", function () {
-        pointer = null;
-        requestAnimationFrame(checkShy);
-      });
     }
   }
+  window.addEventListener("scroll", function () {
+    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
 
   /* ---------- Live bell schedule ---------- */
   var SCHOOL_DAY_START = 18 * 60; // the academy's "day" begins at 6:00 p.m.
