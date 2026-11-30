@@ -151,6 +151,10 @@
   function onScroll() {
     scrollQueued = false;
     var vh = window.innerHeight;
+    if (headerEl) {
+      var max = document.documentElement.scrollHeight - vh;
+      headerEl.style.setProperty("--progress", max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : "0");
+    }
     if (sunsetEl) {
       var r = sunsetEl.getBoundingClientRect();
       var p = (vh - r.top) / (r.height + vh);
@@ -168,6 +172,155 @@
   }, { passive: true });
   window.addEventListener("resize", onScroll);
   onScroll();
+
+  /* ---------- Banner hall: drifting embers ---------- */
+  var motes = document.querySelector(".motes");
+  if (motes && !reduceMotion) {
+    for (var mi = 0; mi < 22; mi++) {
+      var mote = document.createElement("span");
+      mote.style.left = rnd(4, 96).toFixed(1) + "%";
+      mote.style.top = rnd(55, 105).toFixed(1) + "%";
+      mote.style.setProperty("--sz", (Math.random() < 0.3 ? 3 : 2) + "px");
+      mote.style.setProperty("--dur", rnd(10, 19).toFixed(1) + "s");
+      mote.style.setProperty("--delay", (-rnd(0, 19)).toFixed(1) + "s");
+      mote.style.setProperty("--drift", Math.round(rnd(-45, 45)) + "px");
+      motes.appendChild(mote);
+    }
+  }
+
+  /* ---------- Field guide: the flashlight ---------- */
+  var guide = document.querySelector(".field-guide");
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (guide && canHover && !reduceMotion) {
+    var grid = guide.querySelector(".specimens");
+    var frames = Array.prototype.slice.call(guide.querySelectorAll(".specimen-frame"));
+    var tools = guide.querySelector(".guide-tools");
+    var lightsBtn = guide.querySelector(".lights");
+    var pointer = null, pointerQueued = false, sweepFrame = 0, guideVisible = false;
+    var sweepStart = performance.now();
+
+    guide.classList.add("is-dark");
+    tools.hidden = false;
+
+    function aim(x, y) {
+      frames.forEach(function (f) {
+        var r = f.getBoundingClientRect();
+        f.style.setProperty("--mx", Math.round(x - r.left) + "px");
+        f.style.setProperty("--my", Math.round(y - r.top) + "px");
+      });
+    }
+    // With no cursor in the room, the flashlight sweeps on its own.
+    function sweep(t) {
+      sweepFrame = 0;
+      if (pointer || !guideVisible || guide.classList.contains("is-lit")) return;
+      var g = grid.getBoundingClientRect();
+      var s = (t - sweepStart) / 1000;
+      aim(g.left + g.width * (0.5 + 0.45 * Math.sin(s * 0.42)),
+          g.top + g.height * (0.48 + 0.4 * Math.sin(s * 0.67 + 1.2)));
+      sweepFrame = requestAnimationFrame(sweep);
+    }
+    function startSweep() { if (!sweepFrame) sweepFrame = requestAnimationFrame(sweep); }
+
+    new IntersectionObserver(function (entries) {
+      guideVisible = entries[0].isIntersecting;
+      if (guideVisible) startSweep();
+    }).observe(grid);
+
+    guide.addEventListener("pointermove", function (e) {
+      pointer = { x: e.clientX, y: e.clientY };
+      if (!pointerQueued) {
+        pointerQueued = true;
+        requestAnimationFrame(function () {
+          pointerQueued = false;
+          if (pointer) aim(pointer.x, pointer.y);
+        });
+      }
+    });
+    guide.addEventListener("pointerleave", function () { pointer = null; startSweep(); });
+    // Scrolling slides the cards under a resting cursor.
+    window.addEventListener("scroll", function () { if (pointer) aim(pointer.x, pointer.y); }, { passive: true });
+
+    lightsBtn.addEventListener("click", function () {
+      var lit = guide.classList.toggle("is-lit");
+      lightsBtn.textContent = lit ? "Turn the lights off" : "Turn the lights on";
+      if (!lit) { if (pointer) aim(pointer.x, pointer.y); else startSweep(); }
+    });
+  }
+
+  /* ---------- Eyes in the margins (after dark only) ---------- */
+  if (headerEl && !reduceMotion) {
+    var watchers = document.createElement("div");
+    watchers.className = "watchers";
+    watchers.setAttribute("aria-hidden", "true");
+    document.body.appendChild(watchers);
+
+    document.addEventListener("pointermove", function (e) {
+      Array.prototype.forEach.call(watchers.children, function (eyes) {
+        if (eyes.classList.contains("is-startled")) return;
+        var r = eyes.getBoundingClientRect();
+        if (Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY) < 160) {
+          eyes.classList.add("is-startled");
+        }
+      });
+    }, { passive: true });
+
+    var spawnEyes = function () {
+      setTimeout(spawnEyes, rnd(4500, 11000));
+      if (document.hidden || !headerEl.classList.contains("is-night") || watchers.children.length >= 2) return;
+      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      var gutter = (vw - Math.min(1160, vw - 48)) / 2;
+      if (gutter < 80) return;
+      var left = Math.random() < 0.5;
+      var x = left ? rnd(14, gutter - 50) : vw - gutter + rnd(14, gutter - 50);
+      var y = rnd(headerEl.offsetHeight + 50, vh - 60);
+      // Only where it's dark: not over the parchment pages.
+      var under = document.elementFromPoint(x, y);
+      if (!under || under.closest(".conduct, .screening, .hero, .bright, .sunset")) return;
+      var eyes = document.createElement("span");
+      eyes.className = "eyes";
+      eyes.style.left = Math.round(x) + "px";
+      eyes.style.top = Math.round(y) + "px";
+      eyes.style.setProperty("--tint", Math.random() < 0.65 ? "#ff5a2a" : "#c6f06e");
+      eyes.innerHTML = "<i></i><i></i>";
+      eyes.addEventListener("animationend", function (e) { if (e.target === eyes) eyes.remove(); });
+      watchers.appendChild(eyes);
+    };
+    setTimeout(spawnEyes, 3000);
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var revealSel = [
+      ".bright-stats > div", ".pillar", ".voice", ".award",
+      ".banner", ".banner-copy", ".creed li", ".guide-head", ".specimen",
+      ".mission-quote", ".about-copy", ".stats", ".section-head",
+      ".course", ".activity", ".rules-list li", ".status-card", ".table-wrap",
+      ".rule", ".timeline li", ".outcomes", ".event-feature", ".event",
+      ".checklist", ".screening"
+    ].join(",");
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var t = entry.target;
+        revealIO.unobserve(t);
+        t.classList.add("is-in");
+        // Hand the element back to its own hover transitions once it has arrived.
+        setTimeout(function () {
+          t.classList.remove("reveal", "is-in");
+          t.style.removeProperty("--rd");
+        }, 900 + parseFloat(t.style.getPropertyValue("--rd") || 0) * 1000);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+
+    document.querySelectorAll(revealSel).forEach(function (t) {
+      if (t.parentNode.closest(".reveal")) return; // its container already animates
+      // Stagger siblings that arrive together.
+      var i = Array.prototype.indexOf.call(t.parentNode.children, t);
+      t.classList.add("reveal");
+      t.style.setProperty("--rd", ((i % 6) * 0.07).toFixed(2) + "s");
+      revealIO.observe(t);
+    });
+  }
 
   /* ---------- Live bell schedule ---------- */
   var SCHOOL_DAY_START = 18 * 60; // the academy's "day" begins at 6:00 p.m.
