@@ -247,6 +247,20 @@
     });
   }
 
+  /* ---------- Camera 04 keeps recording ---------- */
+  var camTimes = document.querySelectorAll("[data-cctv-time]");
+  if (camTimes.length) {
+    var two = function (n) { return String(n).padStart(2, "0"); };
+    var tickCam = function () {
+      var d = new Date();
+      var stamp = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) +
+        " " + two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds());
+      camTimes.forEach(function (el) { el.textContent = stamp; });
+    };
+    tickCam();
+    setInterval(tickCam, 1000);
+  }
+
   /* ---------- Eyes in the margins (after dark only) ---------- */
   if (headerEl && !reduceMotion) {
     var watchers = document.createElement("div");
@@ -292,7 +306,7 @@
   if (!reduceMotion && "IntersectionObserver" in window) {
     var revealSel = [
       ".bright-stats > div", ".pillar", ".voice", ".award",
-      ".banner", ".banner-copy", ".creed li", ".guide-head", ".specimen",
+      ".banner", ".banner-copy", ".creed li", ".guide-head", ".specimen", ".case-file",
       ".mission-quote", ".about-copy", ".stats", ".section-head",
       ".course", ".activity", ".rules-list li", ".status-card", ".table-wrap",
       ".rule", ".timeline li", ".outcomes", ".event-feature", ".event",
