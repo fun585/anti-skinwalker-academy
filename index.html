@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anti-Skinwalker Academy</title>
-  <meta name="description" content="Anti-Skinwalker Academy. A college-preparatory high school, grades 9–12. Est. 1579 B.C.">
+  <meta name="description" content="The Anti-Skinwalker Academy, founded in 1579 B.C.">
   <meta name="theme-color" content="#f7f2e6">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fun585.github.io/anti-skinwalker-academy/">
@@ -15,11 +15,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Anti-Skinwalker Academy banner: A·S·A, Alert · Skeptical · Alive, est. 1579 BC.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,330 +28,153 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top">
-        <img src="assets/crest.svg" alt="" width="34" height="40">
+        <img src="assets/logo.webp" alt="" width="40" height="40">
         <span>Anti-Skinwalker Academy</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#field-guide">Field Guide</a>
-        <a href="#classes">Classes</a>
+        <a href="#mission">Mission</a>
+        <a href="#skinwalkers">Skinwalkers</a>
+        <a href="#courses">Courses</a>
         <a href="#schedule">Schedule</a>
-        <a href="#rules">Rules</a>
+        <a href="#conduct">Code of Conduct</a>
         <a href="#graduation">Graduation</a>
         <a href="#events">Events</a>
-        <a class="nav-apply" href="#apply">Apply</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="sky" aria-hidden="true">
-        <div class="sun"><span class="sun-rays"></span><span class="sun-core"></span></div>
-        <div class="rainbow"></div>
-        <div class="cloud" style="--top: 9%; --dur: 110s; --delay: -30s; --scale: 1;"></div>
-        <div class="cloud" style="--top: 24%; --dur: 140s; --delay: -95s; --scale: .7;"></div>
-        <div class="cloud" style="--top: 4%; --dur: 170s; --delay: -140s; --scale: .55;"></div>
-        <div class="cloud" style="--top: 33%; --dur: 125s; --delay: -60s; --scale: .85;"></div>
-      </div>
-
-      <div class="hills" aria-hidden="true">
-        <svg viewBox="0 0 1440 420" preserveAspectRatio="xMaxYMax slice" overflow="visible" focusable="false">
-          <path d="M0 250C200 190 380 200 560 248S900 300 1100 240 1350 186 1440 206V420H0Z" fill="#bde894"/>
-          <defs>
-            <g id="cottage">
-              <rect x="0" y="-56" width="80" height="56" fill="#f6f1e4"/>
-              <rect x="58" y="-104" width="9" height="28" fill="#b04a35"/>
-              <polygon points="-7,-52 87,-52 40,-102" fill="#cf5a3f"/>
-              <polygon points="-7,-52 87,-52 83,-47 -3,-47" fill="#a8432f"/>
-              <circle cx="40" cy="-70" r="6.5" fill="#a9daf5" stroke="#fff" stroke-width="2"/>
-              <rect x="9" y="-42" width="15" height="18" fill="#a9daf5" stroke="#fff" stroke-width="2"/>
-              <rect x="56" y="-42" width="15" height="18" fill="#a9daf5" stroke="#fff" stroke-width="2"/>
-              <path d="M32 0V-22a8 8 0 0 1 16 0V0Z" fill="#b8432f"/>
-              <circle cx="6" cy="-3" r="6" fill="#5cb866"/>
-              <circle cx="74" cy="-3" r="6" fill="#5cb866"/>
-            </g>
-            <clipPath id="school-roof"><polygon points="1063,133 1205,126 1127,20"/></clipPath>
-          </defs>
-
-          <path d="M600 345C700 262 790 224 890 219L1440 215V420H600Z" fill="#8fd570"/>
-
-          <g>
-            <rect x="937" y="190" width="6" height="26" fill="#8a5a3b"/><circle cx="940" cy="182" r="22" fill="#4fae5a"/>
-            <rect x="1258" y="186" width="7" height="30" fill="#8a5a3b"/><circle cx="1262" cy="174" r="27" fill="#3f9d52"/>
-            <rect x="1350" y="192" width="5" height="24" fill="#8a5a3b"/><circle cx="1352" cy="184" r="20" fill="#5cb866"/>
-            <rect x="1421" y="188" width="6" height="28" fill="#8a5a3b"/><circle cx="1424" cy="178" r="24" fill="#4fae5a"/>
-          </g>
-
-          <use href="#cottage" transform="translate(884 219) scale(.88)"/>
-          <use href="#cottage" transform="translate(958 219) scale(.9)"/>
-          <use href="#cottage" transform="translate(1214 219) scale(.95)"/>
-          <use href="#cottage" transform="translate(1296 219) scale(.92)"/>
-          <use href="#cottage" transform="translate(1376 219) scale(.9)"/>
-
-          <g class="school">
-            <ellipse cx="1134" cy="223" rx="104" ry="9" fill="#c9b26a"/>
-            <polygon points="1176,98 1187,98 1192,44 1181,44" fill="#4a4854"/>
-            <rect x="1178" y="38" width="18" height="7" fill="#2b2a32"/>
-            <polygon points="1074,219 1077,128 1191,123 1195,219" fill="#3d3b47"/>
-            <polygon points="1063,133 1205,126 1127,20" fill="#2b2a32"/>
-            <path d="M1045 28H1215M1045 37H1215M1045 46H1215M1045 55H1215M1045 64H1215M1045 73H1215M1045 82H1215M1045 91H1215M1045 100H1215M1045 109H1215M1045 118H1215M1045 127H1215" stroke="#3a3944" stroke-width="2" clip-path="url(#school-roof)"/>
-            <rect x="1090" y="88" width="20" height="24" fill="#34323d"/>
-            <polygon points="1086,90 1114,90 1100,71" fill="#232129"/>
-            <path d="M1095 109V97Q1100 90 1105 97V109Z" fill="#7d7698"/>
-            <rect x="1146" y="86" width="20" height="24" fill="#34323d"/>
-            <polygon points="1142,88 1170,88 1156,69" fill="#232129"/>
-            <path d="M1151 107V95Q1156 88 1161 95V107Z" fill="#7d7698"/>
-            <circle cx="1127" cy="52" r="10.5" fill="#e9dfc6" stroke="#232129" stroke-width="3"/>
-            <path d="M1127 44C1131.5 49 1131.5 53 1127 56.5C1122.5 53 1122.5 49 1127 44Z" fill="#f2c14e"/>
-            <path d="M1086 182V156Q1093 143 1100 156V182Z" fill="#7d7698"/>
-            <path d="M1164 180V154Q1171 141 1178 154V180Z" fill="#7d7698"/>
-            <line x1="1093" y1="150" x2="1093" y2="182" stroke="#3d3b47" stroke-width="1.5"/>
-            <line x1="1171" y1="148" x2="1171" y2="180" stroke="#3d3b47" stroke-width="1.5"/>
-            <rect x="1080" y="150" width="5" height="32" fill="#26242c"/>
-            <rect x="1180" y="148" width="5" height="32" fill="#26242c" transform="rotate(9 1182 148)"/>
-            <path d="M1120 219V180Q1133 162 1146 180V219Z" fill="#5b2a3c" stroke="#232129" stroke-width="2"/>
-            <circle cx="1141" cy="201" r="1.8" fill="#f2c14e"/>
-            <rect x="1112" y="212" width="42" height="4" fill="#5d5a66"/>
-            <rect x="1108" y="216" width="50" height="4" fill="#4f4c58"/>
-            <rect x="1048" y="80" width="28" height="139" fill="#34323d"/>
-            <polygon points="1043,82 1081,82 1062,8" fill="#232129"/>
-            <path d="M1056 130V114Q1062 104 1068 114V130Z" fill="#7d7698"/>
-            <path d="M1056 176V160Q1062 150 1068 160V176Z" fill="#7d7698"/>
-            <line x1="1062" y1="10" x2="1062" y2="-14" stroke="#232129" stroke-width="2"/>
-            <g class="flag">
-              <rect x="1063" y="-14" width="27" height="16" fill="#1f3528"/>
-              <circle cx="1076.5" cy="-6" r="4.8" fill="none" stroke="#c0392b" stroke-width="1.4"/>
-              <path d="M1073.1 -9.4l6.8 6.8M1079.9 -9.4l-6.8 6.8" stroke="#c0392b" stroke-width="1.4"/>
-            </g>
-            <path d="M1040 204V225M1048 204V225M1056 204V225M1064 204V225M1072 204V225M1080 204V225M1088 204V225M1096 204V225M1104 204V225M1160 204V225M1168 204V225M1176 204V225M1184 204V225M1192 204V225M1200 204V225M1208 204V225M1216 204V225M1224 204V225M1037 209H1107M1037 219H1107M1157 209H1227M1157 219H1227" stroke="#232129" stroke-width="2" stroke-linecap="square" fill="none"/>
-          </g>
-
-          <path d="M0 330C180 290 360 300 540 338S900 392 1100 362 1360 326 1440 346V420H0Z" fill="#6cc160"/>
-
-          <g>
-            <circle cx="160" cy="336" r="34" fill="#4a9e4c"/>
-            <circle cx="204" cy="322" r="40" fill="#52a855"/>
-            <circle cx="246" cy="338" r="30" fill="#4a9e4c"/>
-            <g class="bush-eyes">
-              <ellipse cx="196" cy="320" rx="3.4" ry="2.6" fill="#1b1b1b"/>
-              <ellipse cx="212" cy="320" rx="3.4" ry="2.6" fill="#1b1b1b"/>
-              <circle cx="197" cy="319" r="0.9" fill="#fff"/>
-              <circle cx="213" cy="319" r="0.9" fill="#fff"/>
-            </g>
-          </g>
-
-          <g>
-            <circle cx="420" cy="356" r="4" fill="#ff8fc7"/><circle cx="452" cy="364" r="3.5" fill="#fff"/>
-            <circle cx="610" cy="372" r="4" fill="#ffd23f"/><circle cx="660" cy="380" r="3.5" fill="#ff8fc7"/>
-            <circle cx="790" cy="384" r="4" fill="#fff"/><circle cx="830" cy="378" r="3.5" fill="#c3a6ff"/>
-            <circle cx="1010" cy="372" r="4" fill="#ffd23f"/><circle cx="1180" cy="360" r="3.5" fill="#ff8fc7"/>
-            <circle cx="1300" cy="352" r="4" fill="#fff"/><circle cx="1380" cy="356" r="3.5" fill="#ffd23f"/>
-            <circle cx="330" cy="352" r="3.5" fill="#c3a6ff"/><circle cx="70" cy="346" r="4" fill="#ffd23f"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="butterflies" aria-hidden="true"></div>
-
-      <div class="container hero-copy">
+      <div class="hero-copy">
         <h1>Anti-Skinwalker Academy</h1>
-        <p>A college-preparatory high school for grades 9–12.<br>Est. 1579 B.C.</p>
-        <a class="button" href="#apply">Apply now</a>
+        <p>Est. 1579 B.C.</p>
       </div>
+      <img class="hero-img" src="assets/school-day.webp" srcset="assets/school-day-720.webp 720w, assets/school-day.webp 1264w" sizes="(max-width: 900px) 100vw, 50vw" width="1264" height="1264" fetchpriority="high" alt="The academy, a tall dark gothic building, on a sunny street of white cottages under a rainbow.">
     </section>
 
-    <section class="about" id="about">
+    <section class="about" id="mission">
       <div class="container about-grid">
-        <h2>Our mission</h2>
+        <h2>Mission Statement</h2>
         <div>
           <p class="mission">Founded in 1579 B.C., the Anti-Skinwalker Academy is fully dedicated to academic excellence, proper etiquette, elite awareness, and the uncompromising eradication of any abnormal and unverified bipeds known as skinwalkers.</p>
-          <p>The Anti-Skinwalker Academy values education, athleticism, and the full removal of skinwalkers. Our school produces the best students, who go on to top colleges and later to good jobs that make them functional members of society.</p>
-          <p>Students who do not do well are marked as skinwalkers and are kicked out or eliminated.</p>
-          <p class="warning">Behavior or actions in favor of the skinwalkers is directly prohibited and will lead to severe consequences and punishment.</p>
+          <p>The Anti-Skinwalker Academy values education, athleticism, and the full removal of skinwalkers. <em class="warning">Behavior or actions in favor of the skinwalkers is directly prohibited and will lead to severe consequences and punishment.</em></p>
+          <p>Our school produces the best students, who go to top colleges and later go on to good jobs that make them functional members of society. The other students, who don’t do well, get marked as skinwalkers and get kicked out or eliminated.</p>
         </div>
       </div>
     </section>
 
-    <section class="sunset" id="sunset" aria-labelledby="sunset-title">
-      <div class="sunset-sun" aria-hidden="true"></div>
-      <div class="stars" aria-hidden="true"></div>
-      <div class="container sunset-inner">
-        <h2 id="sunset-title">Class starts at sundown.</h2>
-        <p>Doors open at 6:45 p.m. Dismissal is at sunrise.</p>
+    <section class="night" id="night" aria-labelledby="night-title">
+      <img class="night-img" src="assets/school-night.webp" srcset="assets/school-night-720.webp 720w, assets/school-night.webp 1264w" sizes="(max-width: 900px) 100vw, 50vw" width="1264" height="1264" loading="lazy" decoding="async" alt="The same street at night under a full moon, with candlelight in the academy's windows.">
+      <div class="night-copy">
+        <h2 id="night-title">Doors open at 6:45 p.m.</h2>
       </div>
-      <svg class="sunset-horizon" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0 120C180 70 340 80 520 120S860 170 1060 110 1340 60 1440 80V260H0Z" fill="#141a17"/>
-        <path d="M0 180C220 140 420 150 640 186S1020 220 1220 180 1400 160 1440 166V260H0Z" fill="#0e1311"/>
-      </svg>
     </section>
 
     <section class="banner-section" id="banner">
       <div class="container">
-        <figure class="banner">
-          <svg class="banner-cord" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path d="M6 40L100 3L194 40" fill="none" stroke="#7a6640" stroke-width="2" vector-effect="non-scaling-stroke"/>
-          </svg>
-          <div class="banner-rod" aria-hidden="true"></div>
-          <div class="banner-cloth">
-            <img src="assets/banner.webp" width="1600" height="1214" decoding="async" alt="The academy banner: a worn dark-green flag reading Est. 1579 BC above a skinwalker crossed out by a red circle, flanked by two lit candles, with the letters A·S·A and the motto Alert, Skeptical, Alive.">
-            <span class="flame flame-l" aria-hidden="true"></span>
-            <span class="flame flame-r" aria-hidden="true"></span>
-          </div>
+        <img class="banner" src="assets/banner.webp" width="1600" height="1214" decoding="async" alt="The academy banner: a worn dark-green flag reading Est. 1579 BC above a skinwalker crossed out by a red circle, flanked by two lit candles, with the letters A·S·A and the motto Alert, Skeptical, Alive.">
+      </div>
+    </section>
+
+    <section class="section" id="skinwalkers">
+      <div class="container">
+        <h2>Skinwalkers</h2>
+        <div class="gallery">
+          <div class="frame is-cutout"><img src="assets/specimen-antlered.webp" width="241" height="516" loading="lazy" decoding="async" alt="A gaunt grey creature with a long skull-like face and huge antlers, its ribs showing, walking straight toward the viewer."></div>
+          <div class="frame"><img src="assets/specimen-lantern.webp" width="723" height="423" loading="lazy" decoding="async" alt="A huge bristling beast in a dark forest, its quills glowing green and four orange eyes staring forward."></div>
+          <div class="frame"><img src="assets/specimen-watcher.webp" width="452" height="678" loading="lazy" decoding="async" alt="An oil painting of a thin, hunched wolf-like figure standing upright at the edge of dark woods, with glowing red eyes."></div>
+          <div class="frame is-cutout"><img src="assets/specimen-hound.webp" width="338" height="394" loading="lazy" decoding="async" alt="A hairless, skeletal dog with bulging black eyes, stretched pink skin, and a wide grin full of long yellow teeth."></div>
+          <div class="frame is-cutout"><img src="assets/specimen-peltwearer.webp" width="445" height="628" loading="lazy" decoding="async" alt="A pencil drawing of a snarling man crouched to pounce, wearing a wolf's hide over his head and shoulders and fur around his waist."></div>
+        </div>
+
+        <figure class="caught">
+          <img src="assets/caught-specimen-06.webp" width="1100" height="973" loading="lazy" decoding="async" alt="A classroom photo: a student with big curly hair sits on the floor grinning at the camera with wide, unblinking eyes, while the classmate beside him recoils in terror.">
+          <figcaption>A skinwalker that was caught.</figcaption>
         </figure>
+
+        <p class="credit">First image from pngtree.com. Fifth image drawn by the artist who signed it.</p>
       </div>
     </section>
 
-    <section class="section field-guide" id="field-guide">
+    <section class="section" id="courses">
       <div class="container">
-        <div class="guide-head">
-          <div>
-            <h2>Field guide</h2>
-            <p>Know these five before your first search party.</p>
-          </div>
-          <button class="lights" type="button" hidden>Turn the lights on</button>
-        </div>
+        <h2>Courses and Activities</h2>
+        <p class="intro">Our Academy’s curriculum perfectly balances prep school curriculum with chaotic and hazardous survival courses to ensure student readiness for the tasks ahead.</p>
 
-        <div class="specimens">
-          <article class="specimen is-cutout">
-            <div class="specimen-frame">
-              <img src="assets/specimen-antlered.webp" width="241" height="516" loading="lazy" decoding="async" alt="A gaunt grey creature with a long skull-like face and huge antlers, its ribs showing, walking straight toward the viewer.">
-            </div>
-            <h3><span>01</span> The Antlered Guest</h3>
-            <p>Walks toward you very slowly. Don't make eye contact.</p>
-          </article>
-
-          <article class="specimen is-photo">
-            <div class="specimen-frame">
-              <img src="assets/specimen-lantern.webp" width="723" height="423" loading="lazy" decoding="async" alt="A huge bristling beast in a dark forest, its quills glowing green and four orange eyes staring forward.">
-            </div>
-            <h3><span>02</span> The Lantern-Eyed</h3>
-            <p>Drawn to light. Cover your lantern.</p>
-          </article>
-
-          <article class="specimen is-photo">
-            <div class="specimen-frame">
-              <img src="assets/specimen-watcher.webp" width="452" height="678" loading="lazy" decoding="async" alt="An oil painting of a thin, hunched wolf-like figure standing upright at the edge of dark woods, with glowing red eyes.">
-            </div>
-            <h3><span>03</span> The Roadside Watcher</h3>
-            <p>Waves at cars. Don't wave back.</p>
-          </article>
-
-          <article class="specimen is-cutout">
-            <div class="specimen-frame">
-              <img src="assets/specimen-hound.webp" width="338" height="394" loading="lazy" decoding="async" alt="A hairless, skeletal dog with bulging black eyes, stretched pink skin, and a wide grin full of long yellow teeth.">
-            </div>
-            <h3><span>04</span> The Grinning Hound</h3>
-            <p>Not a stray. Don't feed it.</p>
-          </article>
-
-          <article class="specimen is-cutout">
-            <div class="specimen-frame">
-              <img src="assets/specimen-peltwearer.webp" width="445" height="628" loading="lazy" decoding="async" alt="A pencil drawing of a snarling man crouched to pounce, wearing a wolf's hide over his head and shoulders and fur around his waist.">
-            </div>
-            <h3><span>05</span> The Pelt-Wearer</h3>
-            <p>Can only come in if you invite it.</p>
-          </article>
-        </div>
-
-        <article class="caught" id="caught">
-          <div class="cctv">
-            <img src="assets/caught-specimen-06.webp" width="1100" height="973" loading="lazy" decoding="async" alt="A classroom photo: a student with big curly hair sits on the floor grinning at the camera with wide, unblinking eyes, while the classmate beside him recoils in terror.">
-            <span class="cctv-tag cctv-tl"><span class="rec" aria-hidden="true">●</span> CAM 04</span>
-            <span class="cctv-tag cctv-bl" data-cctv-time>2026-11-30 04:12:09</span>
-            <span class="captured-stamp" aria-hidden="true">Captured</span>
-          </div>
-          <div class="caught-text">
-            <h3><span>06</span> The Grinner</h3>
-            <p>Caught in Study Hall during 4th period.</p>
-          </div>
-        </article>
-
-        <p class="credit">Specimen 01 image from pngtree.com. Specimen 05 drawing by the artist who signed it.</p>
-      </div>
-    </section>
-
-    <section class="section" id="classes">
-      <div class="container">
-        <h2>Classes</h2>
-        <p class="intro">At least 5 classes per semester.</p>
         <div class="two-col">
           <div>
-            <h3 class="list-title">Required</h3>
+            <h3 class="list-title">Courses offered</h3>
             <ul class="plain-list">
-              <li>Navajo 1, 2, 3 &amp; AP <span>all four years</span></li>
-              <li>Math, English, Science, Social Studies</li>
-              <li>Film Study &amp; Mimicry</li>
-              <li>Self Defense</li>
+              <li><span class="item">Navajo 1, 2, 3 &amp; AP</span><span class="note">Required. All students complete all 4 years in order to graduate.</span></li>
+              <li><span class="item">Core Classes</span><span class="note">Math, English, Science, Social Studies</span></li>
+              <li><span class="item">Woods Avoidance &amp; Readiness, and AP</span><span class="note">Learn how to survive in the woods and track and defend yourself from skinwalkers.</span></li>
+              <li><span class="item">Film Study &amp; Mimicry</span><span class="note">Required. One year.</span></li>
+              <li><span class="item">Self Defense</span><span class="note">Required. One year.</span></li>
+              <li><span class="item">P.E.</span><span class="note">Optional</span></li>
+              <li><span class="item">Rituals &amp; Practices 101</span><span class="note">Optional</span></li>
+              <li><span class="item">Lunch</span><span class="note">Optional</span></li>
+              <li><span class="item">Study Hall</span><span class="note">Optional</span></li>
+              <li><span class="item">Natural &amp; Unnatural Body Language Study</span><span class="note">Optional</span></li>
             </ul>
+            <p class="requirement">Course requirement: at least 5 courses per semester.</p>
           </div>
           <div>
-            <h3 class="list-title">Electives</h3>
+            <h3 class="list-title">Activities</h3>
             <ul class="plain-list">
-              <li>Woods Avoidance &amp; Readiness <span>AP available</span></li>
-              <li>Natural &amp; Unnatural Body Language Study</li>
-              <li>Rituals &amp; Practices 101</li>
-              <li>P.E.</li>
-              <li>Study Hall</li>
-              <li>Lunch</li>
+              <li><span class="item">Pep Rallies</span></li>
+              <li><span class="item">Skinwalker Search Parties</span></li>
+              <li><span class="item">Racing</span><span class="note">Anyone who doesn’t meet time requirements is left outside all night in the skinwalker-infested woods.</span></li>
+              <li><span class="item">Living Being Dissections &amp; Studies</span></li>
+              <li><span class="item">Sacrifices</span></li>
             </ul>
           </div>
         </div>
-
-        <h3 class="list-title spaced">Activities</h3>
-        <ul class="plain-list activities">
-          <li>Pep Rallies</li>
-          <li>Skinwalker Search Parties <span>nightly, 4:09–4:12 a.m.</span></li>
-          <li>Racing <span>miss the time and you spend the night in the woods</span></li>
-          <li>Living Being Dissections &amp; Studies</li>
-          <li>Sacrifices</li>
-        </ul>
       </div>
     </section>
 
     <section class="section" id="schedule">
       <div class="container schedule-grid">
         <div>
-          <h2>Bell schedule</h2>
+          <h2>Daily Schedule</h2>
           <p class="now-line" aria-live="polite"><span id="status-now"></span></p>
         </div>
         <table class="schedule-table">
-          <caption class="sr-only">Nightly bell schedule</caption>
+          <caption class="sr-only">Daily schedule</caption>
           <tbody>
-            <tr data-start="18:45" data-end="19:00"><td>Doors open</td><td>6:45 p.m.</td></tr>
-            <tr data-start="19:00" data-end="19:45"><td>Breakfast</td><td>7:00 p.m.</td></tr>
-            <tr data-start="19:45" data-end="20:45"><td>1st Period</td><td>7:45 p.m.</td></tr>
-            <tr data-start="20:48" data-end="21:48"><td>2nd Period</td><td>8:48 p.m.</td></tr>
-            <tr data-start="21:51" data-end="22:51"><td>3rd Period</td><td>9:51 p.m.</td></tr>
-            <tr data-start="22:54" data-end="23:54"><td>4th Period</td><td>10:54 p.m.</td></tr>
-            <tr data-start="23:57" data-end="00:57"><td>5th Period</td><td>11:57 p.m.</td></tr>
-            <tr data-start="01:00" data-end="02:00"><td>6th Period</td><td>1:00 a.m.</td></tr>
-            <tr data-start="02:03" data-end="03:03"><td>7th Period</td><td>2:03 a.m.</td></tr>
-            <tr data-start="03:06" data-end="04:06"><td>8th Period</td><td>3:06 a.m.</td></tr>
-            <tr data-start="04:09" data-end="04:12"><td>Search Party (optional)</td><td>4:09 a.m.</td></tr>
+            <tr data-start="18:45" data-end="19:00"><td>Doors open</td><td>6:45 – 7:00 p.m.</td></tr>
+            <tr data-start="19:00" data-end="19:45"><td>Breakfast</td><td>7:00 – 7:45 p.m.</td></tr>
+            <tr data-start="19:45" data-end="20:45"><td>1st Period</td><td>7:45 – 8:45 p.m.</td></tr>
+            <tr data-start="20:48" data-end="21:48"><td>2nd Period</td><td>8:48 – 9:48 p.m.</td></tr>
+            <tr data-start="21:51" data-end="22:51"><td>3rd Period</td><td>9:51 – 10:51 p.m.</td></tr>
+            <tr data-start="22:54" data-end="23:54"><td>4th Period</td><td>10:54 – 11:54 p.m.</td></tr>
+            <tr data-start="23:57" data-end="00:57"><td>5th Period</td><td>11:57 p.m. – 12:57 a.m.</td></tr>
+            <tr data-start="01:00" data-end="02:00"><td>6th Period</td><td>1:00 – 2:00 a.m.</td></tr>
+            <tr data-start="02:03" data-end="03:03"><td>7th Period</td><td>2:03 – 3:03 a.m.</td></tr>
+            <tr data-start="03:06" data-end="04:06"><td>8th Period</td><td>3:06 – 4:06 a.m.</td></tr>
+            <tr data-start="04:09" data-end="04:12"><td>Skinwalker Search Party (optional)</td><td>4:09 – 4:12 a.m.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="section rules-section" id="rules">
+    <section class="section" id="conduct">
       <div class="container">
         <div class="handbook">
           <h2>Code of Conduct</h2>
           <ol class="rules">
-            <li><span class="n">1</span><p>No skinwalkers allowed in or enrolled in the Academy.</p><p class="c">Immediate public execution. A variety of common disciplinary consequences, such as hangings, identity exposing, wood chippers, boiling, death by salting, soul extraction, skinning, and potential expulsion.</p></li>
+            <li><span class="n">1</span><p>No skinwalkers allowed in or enrolled in the Academy.</p><p class="c">Immediate public execution. Variety of common disciplinary consequences, such as hangings, identity exposing, wood chippers, boiling, death by salting, soul extraction, skinning, and potential expulsion.</p></li>
             <li><span class="n">2</span><p>No running in the hallways.</p><p class="c">Lunch detention.</p></li>
-            <li><span class="n">3</span><p>No whistling on campus after 6:40 p.m.</p><p class="c">Placed on the Skinwalker List.</p></li>
-            <li><span class="n">4</span><p>Closed-toed shoes must be worn at all times.</p><p class="c">Locked in a room with socks on freshly shined tile and chased around a table by a captured skinwalker for 10 minutes.</p></li>
+            <li><span class="n">3</span><p>No whistling on campus after 6:40 p.m.</p><p class="c">Put on the skinwalker list.</p></li>
+            <li><span class="n">4</span><p>Closed-toed shoes must be worn at all times.</p><p class="c">Locked in a room with socks on freshly shined tile and chased by a captured skinwalker around a table for 10 minutes.</p></li>
             <li><span class="n">5</span><p>Do not cause extreme physical discomfort to peers if it can be avoided.</p><p class="c">Office referral or lecture.</p></li>
-            <li><span class="n">6</span><p>Any form of mimicry or cheating is not supported.</p><p class="c"><span class="redacted" title="Redacted">████████████████</span></p></li>
+            <li><span class="n">6</span><p>Any form of mimicry or cheating is not supported.</p><p class="c"><span class="redacted" aria-label="Redacted">████████████████</span></p></li>
             <li><span class="n">7</span><p>Do not leave academy property until dismissal at sunrise.</p><p class="c">Your own risk.</p></li>
-            <li><span class="n">8</span><p>Do not be tardy without an excuse.</p><p class="c">Placed on the Skinwalker List.</p></li>
-            <li><span class="n">9</span><p>Absent without an excuse.</p><p class="c">Immediate expulsion. Hunting parties will be sent to your location for a suspected skinwalker.</p></li>
+            <li><span class="n">8</span><p>Do not be tardy without an excuse.</p><p class="c">Put on the skinwalker list.</p></li>
+            <li><span class="n">9</span><p>Absent without an excuse.</p><p class="c">Immediate expulsion, and hunting parties will be sent to your location for a suspected skinwalker.</p></li>
             <li><span class="n">10</span><p>Use of inappropriate language.</p><p class="c">Office referral or lecture.</p></li>
-            <li><span class="n">11</span><p>Off task.</p><p class="c">Setting up candles and salt around the Academy’s perimeter until told by an instructor to stop.</p></li>
-            <li><span class="n">12</span><p>Possession of contraband.</p><p class="c"><span class="redacted" title="Redacted">██████████</span></p></li>
+            <li><span class="n">11</span><p>Off task.</p><p class="c">Forced to set up candles and salt around the Academy’s perimeter until told by an instructor to stop.</p></li>
+            <li><span class="n">12</span><p>Possession of contraband.</p><p class="c"><span class="redacted" aria-label="Redacted">██████████</span></p></li>
             <li><span class="n">13</span><p>Bullying.</p><p class="c">Left outside overnight for extended periods of time, or used as bait during search parties or sacrifices.</p></li>
             <li><span class="n">14</span><p>Vandalism of school property.</p><p class="c">Forced to clean the school.</p></li>
           </ol>
@@ -360,108 +184,28 @@
 
     <section class="section" id="graduation">
       <div class="container">
-        <h2>Graduation</h2>
+        <h2>Graduation Requirements</h2>
         <ol class="steps">
-          <li>Finish Navajo 1 through AP and score Proficient on the exam.</li>
-          <li>Go straight to the Special Building for a week of training.</li>
-          <li>On the second-to-last day, a real skinwalker is let into the building.</li>
-          <li>You have 48 hours to find it, tell it apart from your classmates, and eradicate it.</li>
-          <li>Survive, and you graduate.</li>
+          <li>Complete the entire Navajo Language course and score proficient on the exam.</li>
+          <li>Be transported immediately to a special building for one week of vigorous training that tests your skills and folklore knowledge.</li>
+          <li>On the second-to-last day, a real skinwalker is assimilated into the building.</li>
+          <li>Locate, distinguish, and eradicate the skinwalker within 48 hours.</li>
+          <li>Survive and incapacitate the skinwalker, and you graduate.</li>
         </ol>
       </div>
     </section>
 
     <section class="section" id="events">
       <div class="container">
-        <h2>Events</h2>
-        <div class="big-event">
-          <div class="moon" aria-hidden="true"></div>
-          <div>
-            <h3>Monthly Public Skinwalker Execution</h3>
-            <p>Every full moon, in the main quad. Next one: <strong id="moon-date">soon</strong>.</p>
-            <p class="countdown" id="countdown" aria-label="Time until the next execution"></p>
-          </div>
-        </div>
-        <table class="events-table">
-          <caption class="sr-only">Other school events</caption>
-          <tbody>
-            <tr><td>Skinwalker Search Party</td><td>Nightly, 4:09 a.m.</td></tr>
-            <tr><td>Pep Rally</td><td>Announced over the intercom</td></tr>
-            <tr><td>Racing Trials</td><td>Times posted in the gym</td></tr>
-            <tr><td>Graduation Week</td><td>Last week of senior year</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section apply" id="apply">
-      <div class="container apply-grid">
-        <div>
-          <h2>Apply</h2>
-          <p class="intro">Five questions. Answer honestly.</p>
-        </div>
-
-        <form class="screening" id="screening" novalidate>
-          <div class="field">
-            <label for="applicant">Your name</label>
-            <input id="applicant" name="applicant" type="text" autocomplete="off" maxlength="60">
-          </div>
-
-          <fieldset>
-            <legend>A familiar voice calls your name from the trees at 2 a.m. You:</legend>
-            <label class="choice"><input type="radio" name="q1" value="0" required> Keep walking</label>
-            <label class="choice"><input type="radio" name="q1" value="2"> Answer it</label>
-            <label class="choice"><input type="radio" name="q1" value="5"> Answer in the same voice</label>
-          </fieldset>
-
-          <fieldset>
-            <legend>How long do you hold a smile?</legend>
-            <label class="choice"><input type="radio" name="q2" value="0" required> A normal amount of time</label>
-            <label class="choice"><input type="radio" name="q2" value="2"> Until the other person looks away</label>
-            <label class="choice"><input type="radio" name="q2" value="4"> I'm smiling right now</label>
-          </fieldset>
-
-          <fieldset>
-            <legend>How many joints are in your arm?</legend>
-            <label class="choice"><input type="radio" name="q3" value="0" required> The usual number</label>
-            <label class="choice"><input type="radio" name="q3" value="4"> Depends on the night</label>
-            <label class="choice"><input type="radio" name="q3" value="5"> Whose arm?</label>
-          </fieldset>
-
-          <fieldset>
-            <legend>What's on your feet?</legend>
-            <label class="choice"><input type="radio" name="q4" value="0" required> Closed-toed shoes</label>
-            <label class="choice"><input type="radio" name="q4" value="2"> Sandals</label>
-            <label class="choice"><input type="radio" name="q4" value="5"> They aren't my feet</label>
-          </fieldset>
-
-          <fieldset>
-            <legend>Do you whistle after 6:40 p.m.?</legend>
-            <label class="choice"><input type="radio" name="q5" value="0" required> Never</label>
-            <label class="choice"><input type="radio" name="q5" value="2"> When I'm nervous</label>
-            <label class="choice"><input type="radio" name="q5" value="5"> To call the others</label>
-          </fieldset>
-
-          <p class="form-error" id="form-error" role="alert" hidden>Answer every question.</p>
-
-          <div class="form-actions">
-            <button class="button" type="submit">Submit</button>
-            <button class="button button-plain" type="reset">Start over</button>
-          </div>
-
-          <div class="result" id="result" hidden tabindex="-1">
-            <span class="stamp" id="result-stamp"></span>
-            <p class="result-title" id="result-title"></p>
-            <p class="result-body" id="result-body"></p>
-          </div>
-        </form>
+        <h2>Significant School Events</h2>
+        <p class="event">Monthly Public Skinwalker Execution</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <img src="assets/crest.svg" alt="" width="40" height="47">
+      <img src="assets/logo.webp" alt="" width="44" height="44">
       <div>
         <p class="footer-name">Anti-Skinwalker Academy</p>
         <p>Alert · Skeptical · Alive</p>
@@ -470,6 +214,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
