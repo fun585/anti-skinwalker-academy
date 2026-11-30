@@ -5,7 +5,7 @@ A static, single-page site hosted on GitHub Pages. No build step.
 
 ## What's on the page
 
-- Pictures of the academy by day and by night (made with Canva's AI image generator)
+- Pictures of the academy by day and by night (the day picture was made with Canva's AI image generator; the night picture is the same picture turned to night)
 - Mission statement
 - The school banner and pictures of skinwalkers, including one that was caught
 - Courses and activities

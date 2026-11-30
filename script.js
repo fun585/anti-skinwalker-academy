@@ -42,7 +42,8 @@
   var rel = function (mins) { return (mins - DAY_START + 1440) % 1440; };
   var parseHM = function (str) { var p = str.split(":"); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); };
   var rows = Array.prototype.map.call(document.querySelectorAll(".schedule-table tr[data-start]"), function (tr) {
-    return { el: tr, s: rel(parseHM(tr.dataset.start)), e: rel(parseHM(tr.dataset.end)), label: tr.cells[0].textContent };
+    var name = tr.querySelector(".period") || tr.cells[0];
+    return { el: tr, s: rel(parseHM(tr.dataset.start)), e: rel(parseHM(tr.dataset.end)), label: name.textContent };
   });
   var nowEl = document.getElementById("status-now");
 
