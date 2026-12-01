@@ -1260,8 +1260,8 @@ h2 {
   box-decoration-break: clone;
 }
 .redacted::selection { color: #f4efe0; background: #17130f; }
-/* on the dark stats panel the number is blacked out in its own light colour */
-.stats .redacted { display: inline-block; width: 2.3em; height: 0.72em; padding: 0; overflow: hidden; vertical-align: 0; background: var(--parchment); }
+/* the survival rate counts down, so its digits keep the same width */
+.stats [data-survival] { font-variant-numeric: tabular-nums; }
 
 .discipline { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3.5rem; align-items: start; margin-top: 3.2rem; }
 .conduct .sub-head { color: #1b140d; }

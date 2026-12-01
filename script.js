@@ -21,6 +21,31 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = now.getFullYear();
 
+  /* ---------- Graduation survival rate: starts at 70% and keeps going down ---------- */
+  var survivalEl = document.querySelector("[data-survival]");
+  if (survivalEl) {
+    var survival = 70;
+    var showSurvival = function () { survivalEl.textContent = survival.toFixed(1) + "%"; };
+    var dropSurvival = function () {
+      survival = Math.max(0, survival - (0.1 + Math.random() * 0.2));
+      showSurvival();
+      if (survival > 0) setTimeout(dropSurvival, 1500 + Math.random() * 2500);
+    };
+    showSurvival();
+    // start dropping once someone is looking at it
+    if ("IntersectionObserver" in window) {
+      var survivalSeen = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          survivalSeen.disconnect();
+          setTimeout(dropSurvival, 1500);
+        }
+      }, { threshold: 0.6 });
+      survivalSeen.observe(survivalEl);
+    } else {
+      setTimeout(dropSurvival, 1500);
+    }
+  }
+
   /* ---------- Rotating campus notices ---------- */
   var notices = [
     "Congratulations to the Class of 2026: 100% of graduates accepted to college!",
