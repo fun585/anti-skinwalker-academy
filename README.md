@@ -29,6 +29,7 @@ A static, single-page site hosted on GitHub Pages. No build step.
 | `assets/logo.webp` | School logo |
 | `assets/banner.webp` | The Academy banner |
 | `assets/specimen-*.webp` | Field Guide specimens |
+| `assets/caught-specimen-06.mp4` | The specimen caught on campus (video, no sound) |
 | `404.html` | Not-found page |
 
 ## Run locally

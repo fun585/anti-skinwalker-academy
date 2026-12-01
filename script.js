@@ -235,6 +235,23 @@
     });
   }
 
+  /* ---------- Caught on campus: the video plays while it's on screen ---------- */
+  var caseVideo = document.querySelector(".case-video");
+  if (caseVideo) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      caseVideo.controls = true;
+    } else {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          var p = caseVideo.play();
+          if (p && p.catch) p.catch(function () { caseVideo.controls = true; });
+        } else {
+          caseVideo.pause();
+        }
+      }, { threshold: 0.4 }).observe(caseVideo);
+    }
+  }
+
   /* ---------- Eyes in the margins (after dark only) ---------- */
   if (headerEl && !reduceMotion) {
     var watchers = document.createElement("div");

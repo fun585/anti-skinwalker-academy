@@ -902,7 +902,7 @@ p { margin: 0 0 1rem; }
   padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--line);
 }
-.case-file > img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.case-video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; background: #000; }
 .case-notes .kicker { color: var(--blood-bright); }
 .case-notes h3 { margin: 0 0 0.6rem; font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; }
 .case-line { margin: 0 0 1.2rem; font-size: 1.15rem; color: var(--body-text); }
