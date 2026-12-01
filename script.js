@@ -27,9 +27,9 @@
     var survival = 70;
     var showSurvival = function () { survivalEl.textContent = survival.toFixed(1) + "%"; };
     var dropSurvival = function () {
-      survival = Math.max(0, survival - (0.1 + Math.random() * 0.2));
+      survival = Math.max(0, survival - 0.1);
       showSurvival();
-      if (survival > 0) setTimeout(dropSurvival, 1500 + Math.random() * 2500);
+      if (survival > 0) setTimeout(dropSurvival, 5000 + Math.random() * 5000);
     };
     showSurvival();
     // start dropping once someone is looking at it
@@ -37,12 +37,12 @@
       var survivalSeen = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) {
           survivalSeen.disconnect();
-          setTimeout(dropSurvival, 1500);
+          setTimeout(dropSurvival, 4000);
         }
       }, { threshold: 0.6 });
       survivalSeen.observe(survivalEl);
     } else {
-      setTimeout(dropSurvival, 1500);
+      setTimeout(dropSurvival, 4000);
     }
   }
 
