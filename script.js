@@ -235,20 +235,6 @@
     });
   }
 
-  /* ---------- Camera 04 keeps recording ---------- */
-  var camTimes = document.querySelectorAll("[data-cctv-time]");
-  if (camTimes.length) {
-    var two = function (n) { return String(n).padStart(2, "0"); };
-    var tickCam = function () {
-      var d = new Date();
-      var stamp = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) +
-        " " + two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds());
-      camTimes.forEach(function (el) { el.textContent = stamp; });
-    };
-    tickCam();
-    setInterval(tickCam, 1000);
-  }
-
   /* ---------- Eyes in the margins (after dark only) ---------- */
   if (headerEl && !reduceMotion) {
     var watchers = document.createElement("div");
@@ -554,9 +540,6 @@
         };
       }
 
-      // Restart the stamp animation on every submission.
-      stamp.className = "";
-      void stamp.offsetWidth;
       stamp.className = "stamp " + verdict.cls;
       stamp.textContent = verdict.stamp;
       resultTitle.textContent = verdict.title;
