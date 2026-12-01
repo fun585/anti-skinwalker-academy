@@ -503,7 +503,7 @@ p { margin: 0 0 1rem; }
   top: var(--y);
   width: var(--w);
   height: var(--h);
-  background: url("assets/academy-windows.webp?v=3") var(--bp) / var(--bs) no-repeat;
+  background: url("assets/academy-windows.webp?v=4") var(--bp) / var(--bs) no-repeat;
   opacity: clamp(0, (var(--p) - var(--t)) * 30, 1);
 }
 
