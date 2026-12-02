@@ -21,15 +21,19 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = now.getFullYear();
 
-  /* ---------- Graduation survival rate: starts at 70% and keeps going down ---------- */
+  /* ---------- Graduation survival rate: starts at 92% and drops at random ---------- */
   var survivalEl = document.querySelector("[data-survival]");
   if (survivalEl) {
-    var survival = 70;
+    var survival = 92;
     var showSurvival = function () { survivalEl.textContent = survival.toFixed(1) + "%"; };
     var dropSurvival = function () {
-      survival = Math.max(0, survival - 0.1);
+      // usually a small drop, now and then a big one
+      var step = Math.random() < 0.1 ? 0.5 + Math.random() : (Math.random() < 0.5 ? 0.1 : 0.2);
+      survival = Math.max(0, survival - step);
       showSurvival();
-      if (survival > 0) setTimeout(dropSurvival, 5000 + Math.random() * 5000);
+      // usually a long wait, now and then a few drops in quick succession
+      var wait = Math.random() < 0.2 ? 400 + Math.random() * 800 : 4000 + Math.random() * 10000;
+      if (survival > 0) setTimeout(dropSurvival, wait);
     };
     showSurvival();
     // start dropping once someone is looking at it
