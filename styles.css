@@ -1263,16 +1263,6 @@ h2 {
 /* the survival rate counts down, so its digits keep the same width */
 .stats [data-survival] { font-variant-numeric: tabular-nums; }
 
-.discipline { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3.5rem; align-items: start; margin-top: 3.2rem; }
-.conduct .sub-head { color: #1b140d; }
-.discipline-steps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--paper-ink); }
-.discipline-steps li { padding: 1.05rem 0; border-bottom: 1px solid rgba(35, 28, 20, 0.22); }
-.discipline-steps p { margin: 0.45rem 0 0; font-size: 1.08rem; color: #3b3125; }
-.discipline-terms { margin: 0; border-top: 2px solid var(--paper-ink); }
-.discipline-terms div { padding: 1.05rem 0; border-bottom: 1px solid rgba(35, 28, 20, 0.22); }
-.discipline-terms dt { font-family: var(--display); font-weight: 700; font-size: 0.95rem; color: var(--paper-red); }
-.discipline-terms dd { margin: 0.25rem 0 0; font-size: 1.08rem; color: #3b3125; }
-
 /* ---------- Graduation ---------- */
 .graduation { background: linear-gradient(#0a0e0c, var(--night)); }
 .grad-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4.5rem; align-items: start; }
@@ -1538,7 +1528,6 @@ legend { margin-bottom: 0.7rem; padding: 0; font-weight: 600; font-size: 1.12rem
 @media (max-width: 900px) {
   .about-grid,
   .grades-grid,
-  .discipline,
   .schedule-grid,
   .grad-grid,
   .admit-grid,
